@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+/* SiteThrive Labs — Calm Authority & Multi-Hued Trust Palette */
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Cairo", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* 1. Petrol Teal (Primary Trust Anchor) */
+  --color-brand-50: #edf7f8;
+  --color-brand-100: #d3ecef;
+  --color-brand-200: #a9d9df;
+  --color-brand-300: #73bec8;
+  --color-brand-400: #3e9ca9;
+  --color-brand-500: #227e8b;
+  --color-brand-600: #166571;
+  --color-brand-700: #12515b;
+  --color-brand-800: #10414a;
+  --color-brand-900: #0c3138;
+  --color-brand-950: #081e23;
+
+  /* 2. Botanical Emerald / Jade (Growth & Verification) */
+  --color-sage-50: #eef9f4;
+  --color-sage-100: #d4f0e3;
+  --color-sage-200: #a9e0c8;
+  --color-sage-300: #72caa5;
+  --color-sage-400: #3dab82;
+  --color-sage-500: #1f8c67;
+  --color-sage-600: #166f52;
+  --color-sage-700: #125842;
+
+  /* 3. Warm Copper-Amber (Craft, Value & Popularity) */
+  --color-gold-50: #fdf6ed;
+  --color-gold-100: #f9e4ca;
+  --color-gold-200: #f1c694;
+  --color-gold-300: #e6a45e;
+  --color-gold-400: #d6853c;
+  --color-gold-500: #bf6d29;
+  --color-gold-600: #9b531e;
+
+  /* 4. Cobalt Indigo (Intelligence & Strategy) */
+  --color-cobalt-50: #eff4fc;
+  --color-cobalt-100: #dbe6f9;
+  --color-cobalt-200: #b8cdf3;
+  --color-cobalt-500: #3762ba;
+  --color-cobalt-600: #294d98;
+  --color-cobalt-700: #203c78;
+
+  /* 5. Royal Amethyst (Creative & Identity) */
+  --color-amethyst-50: #f6f1fb;
+  --color-amethyst-100: #eadcf7;
+  --color-amethyst-200: #d3b8ee;
+  --color-amethyst-500: #7c4ba4;
+  --color-amethyst-600: #633888;
+
+  /* 6. Crimson Rose (Urgency & Risk) */
+  --color-rose-50: #fdf1f2;
+  --color-rose-100: #fbdfe2;
+  --color-rose-200: #f5bcc3;
+  --color-rose-500: #c84252;
+  --color-rose-600: #a83240;
+
+  /* 7. Warm Alabaster / Parchment Surfaces */
+  --color-sand-50: #faf8f4;
+  --color-sand-100: #f3efe6;
+  --color-sand-200: #e7e0d2;
+  --color-sand-300: #d5cbb7;
+  --color-sand-400: #b8ac96;
+
+  /* 8. Editorial Ink */
+  --color-ink-900: #0f2329;
+  --color-ink-700: #344b53;
+  --color-ink-500: #5d737b;
+  --color-ink-400: #82969d;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-sand-50 text-ink-900 selection:bg-brand-200/80 selection:text-brand-950;
+  }
+
+  html[lang="ar"] body {
+    font-family: var(--font-arabic);
+  }
+
+  /* Custom palette-matched scrollbars everywhere */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(22, 101, 113, 0.35) rgba(231, 224, 210, 0.45);
+  }
+
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(231, 224, 210, 0.55);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, rgba(22, 101, 113, 0.55), rgba(31, 140, 103, 0.55));
+    border-radius: 999px;
+    border: 2px solid rgba(250, 248, 244, 0.85);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, rgba(18, 81, 91, 0.85), rgba(22, 111, 82, 0.85));
+  }
+}
+
+/* Custom dark scrollbar for sidebar */
+.dark-scroll {
+  scrollbar-color: rgba(214, 133, 60, 0.45) rgba(8, 30, 35, 0.6);
+}
+.dark-scroll::-webkit-scrollbar-track {
+  background: rgba(8, 30, 35, 0.6);
+}
+.dark-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(62, 156, 169, 0.5), rgba(214, 133, 60, 0.45));
+  border: 2px solid rgba(8, 30, 35, 0.7);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.04); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@layer utilities {
+  .animate-float-slow {
+    animation: floatSlow 6.5s ease-in-out infinite;
+  }
+  .animate-pulse-soft {
+    animation: pulseSoft 7s ease-in-out infinite;
+  }
+  .animate-fade-up {
+    animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .bg-architect-grid {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(22, 101, 113, 0.14) 1px, transparent 0);
+    background-size: 28px 28px;
+  }
+  .bg-architect-grid-dark {
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(169, 217, 223, 0.14) 1px, transparent 0);
+    background-size: 26px 26px;
+  }
+  .bg-mesh-trust {
+    background-image:
+      radial-gradient(at 12% 18%, rgba(34, 126, 139, 0.17) 0px, transparent 48%),
+      radial-gradient(at 88% 12%, rgba(31, 140, 103, 0.16) 0px, transparent 44%),
+      radial-gradient(at 78% 82%, rgba(214, 133, 60, 0.12) 0px, transparent 46%),
+      radial-gradient(at 16% 85%, rgba(55, 98, 186, 0.11) 0px, transparent 46%);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-600 to-brand-700 px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(18,81,91,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:from-brand-700 hover:to-brand-800 hover:shadow-[0_16px_34px_-10px_rgba(12,49,56,0.65)] focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200 active:translate-y-0 disabled:pointer-events-none disabled:opacity-60;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold-400 to-gold-500 px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(191,109,41,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:from-gold-500 hover:to-gold-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-gold-200;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-brand-200/90 bg-white/90 px-6 py-3 text-sm font-semibold text-brand-800 shadow-[0_2px_10px_-4px_rgba(15,35,41,0.08)] backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400 hover:bg-brand-50/80 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-100;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-brand-700 transition hover:bg-brand-50 hover:text-brand-900;
+  }
+
+  .card {
+    @apply rounded-3xl border border-sand-300/75 bg-white p-6 shadow-[0_1px_2px_rgba(15,35,41,0.04),0_20px_44px_-26px_rgba(15,35,41,0.16)];
+  }
+
+  .card-elevated {
+    @apply rounded-3xl border border-brand-200/50 bg-white p-6 shadow-[0_2px_6px_rgba(15,35,41,0.05),0_28px_60px_-28px_rgba(12,49,56,0.24)];
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-sand-300 bg-sand-50/40 px-4 py-3 text-sm text-ink-900 placeholder:text-ink-400 transition focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100/80;
+  }
+
+  .select-styled {
+    @apply w-full cursor-pointer appearance-none rounded-2xl border border-sand-300 bg-sand-50/40 py-3 ps-4 pe-10 text-sm text-ink-900 transition focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100/80;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23166571' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-size: 16px;
+    background-position: right 0.9rem center;
+    background-repeat: no-repeat;
+  }
+  html[dir="rtl"] .select-styled {
+    background-position: left 0.9rem center;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-semibold tracking-wide text-ink-700;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-sage-200 bg-sage-50 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-sage-700 shadow-xs;
+  }
+
+  .section-title {
+    @apply text-3xl font-extrabold tracking-tight text-ink-900 md:text-4xl;
+  }
+
+  .table-th {
+    @apply px-4 py-3.5 text-start text-[11px] font-bold uppercase tracking-wider text-ink-500;
+  }
+
+  .table-td {
+    @apply px-4 py-3.5 text-sm text-ink-700 align-middle;
+  }
+}
+
+/* Print optimization for Invoices & Contracts */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f2329 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
